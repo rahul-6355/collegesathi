@@ -25,7 +25,12 @@ app.get('/health', (req, res) => {
 // Error handling middleware
 app.use(errorHandler);
 
-// Start server
-app.listen(port, () => {
-  console.log(`Server is running at ${port}`);
-});
+// Start server only if not running in a serverless environment like Vercel
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(port, () => {
+    console.log(`Server is running at ${port}`);
+  });
+}
+
+// Export the app for Vercel
+module.exports = app;
