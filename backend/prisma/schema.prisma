@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model College {
+  id               String @id @default(uuid())
+  name             String
+  slug             String @unique
+  location         String
+  state            String
+  type             String
+  fees_per_year    Int
+  rating           Float
+  established_year Int
+  overview         String
+  image_url        String
+  facilities       String[]
+
+  courses    Course[]
+  placements Placement[]
+  reviews    Review[]
+  cutoffs    Cutoff[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Course {
+  id        String  @id @default(uuid())
+  name      String
+  duration  String
+  fees      Int
+  collegeId String
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Placement {
+  id                String  @id @default(uuid())
+  year              Int
+  avg_package       Float
+  highest_package   Float
+  placement_percent Float
+  collegeId         String
+  college           College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Review {
+  id            String  @id @default(uuid())
+  reviewer_name String
+  rating        Int
+  comment       String
+  year          Int
+  collegeId     String
+  college       College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cutoff {
+  id          String  @id @default(uuid())
+  exam        String
+  category    String
+  cutoff_rank Int
+  collegeId   String
+  college     College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
